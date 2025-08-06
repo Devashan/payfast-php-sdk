@@ -36,9 +36,12 @@ class TransactionHistory extends PayFastBase
         }
         try {
             Validate::validateOptions($data, ['from' => 'date', 'to' => 'date', 'offset' => 'int', 'limit' => 'int']);
+            $queryParam = $data;
             if (isset($data['to']) && $data['to'] < $data['from']) {
                 $queryParam['to']   = $data['from'];
                 $queryParam['from'] = $data['to'];
+            } else if (!isset($data['to'])) {
+                $queryParam['to'] = $data['from'];
             }
             $response = Request::sendApiRequest('GET', self::PATH, $queryParam);
 
